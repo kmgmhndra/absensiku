@@ -1,59 +1,120 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# AbsensiKu - Sistem Presensi & Manajemen Karyawan Berbasis Web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**AbsensiKu** adalah aplikasi web modern, minimalis, dan *mobile-friendly* untuk manajemen kehadiran (presensi), jadwal *shift*, serta pengajuan cuti/izin karyawan. Aplikasi ini dirancang khusus dengan antarmuka pengguna (UI) yang bersih (clean) dan responsif, memudahkan penggunaan baik di layar desktop maupun perangkat *mobile*.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🌟 Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Multi-role Access Control (RBAC)
+Sistem memiliki 3 level otoritas:
+- **Admin**: Akses penuh ke seluruh fitur, konfigurasi perusahaan, manajemen karyawan (CRUD), persetujuan cuti/izin, serta kelola dan atur jadwal *shift* massal seluruh karyawan.
+- **Manager**: Akses menengah; dapat melihat rekap absensi dan jadwal karyawan yang berada di **departemen yang sama** dengannya.
+- **Karyawan**: Akses personal; dapat melakukan *clock in/out*, melihat *history* absensi, mengecek jadwal *shift* pribadi, serta mengajukan permohonan cuti/izin.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Presensi Berbasis Geolocation (Clock In / Clock Out)
+- Merekam waktu masuk dan keluar secara *real-time*.
+- Validasi radius kehadiran berbasis koordinat *latitude/longitude* perusahaan. Radius maksimal yang diperbolehkan diatur sebesar **100 Meter** dari titik kantor.
+- Status absensi otomatis: `Hadir`, `Terlambat`, atau `Sangat Terlambat` beserta rekap durasi lembur (jika *clock out* lebih lama dari jam *shift*).
 
-## Learning Laravel
+### 3. Manajemen Jadwal Shift Dinamis
+- Mendukung berbagai jadwal *shift* (misal: Pagi, Siang, Malam).
+- **Admin** dapat melakukan plotting jadwal massal (berdasarkan rentang tanggal, departemen, dsb.).
+- **Kalender Responsif**: 
+  - Tampilan desktop menyajikan grid tabel interaktif 7-hari untuk Admin dan kalender bulanan lengkap untuk Karyawan.
+  - Tampilan *mobile* dirancang khusus menggunakan desain *cards* (kartu) 2 kolom agar sangat ramah layar sempit tanpa geser horizontal yang menyusahkan.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 4. Pengajuan Cuti & Izin
+- Karyawan bisa mengirim pengajuan cuti tahunan, sakit, atau izin dengan menyertakan alasan.
+- Admin meninjau (*approve/reject*) pengajuan di satu tempat.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 5. Laporan & Ekspor Data (*Coming Soon*)
+- Rekapitulasi absensi mingguan/bulanan.
+- Ekspor data ke format PDF atau Excel.
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🛠 Teknologi yang Digunakan
 
-### Premium Partners
+- **Framework Backend:** Laravel 11 (PHP 8.2+)
+- **Database:** SQLite / MySQL / PostgreSQL (bebas dikonfigurasi)
+- **Frontend / Styling:** Blade Templating, Tailwind CSS v3, Alpine.js (untuk komponen UI interaktif).
+- **Timezone System:** `Asia/Makassar` (WITA) sebagai standar sistem.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🚀 Cara Instalasi & Menjalankan secara Lokal
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Ikuti langkah-langkah di bawah ini untuk menjalankan *AbsensiKu* di komputer Anda:
 
-## Code of Conduct
+1. **Clone repositori ini**
+   ```bash
+   git clone https://github.com/kmgmhndra/absensiku.git
+   cd absensiku
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install Dependensi PHP (Composer)**
+   ```bash
+   composer install
+   ```
 
-## Security Vulnerabilities
+3. **Install Dependensi Frontend (NPM)**
+   ```bash
+   npm install
+   npm run build
+   # Atau gunakan "npm run dev" jika sedang development
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Konfigurasi Environment**
+   Salin file konfigurasi bawaan.
+   ```bash
+   cp .env.example .env
+   ```
+   Pastikan pengaturan *database* Anda di `.env` sudah benar. Secara *default*, Anda bisa menggunakan `DB_CONNECTION=sqlite` agar lebih praktis.
 
-## License
+5. **Generate Application Key**
+   ```bash
+   php artisan key:generate
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. **Migrasi Database & Seeding Data Awal**
+   Perintah ini akan membuat struktur tabel beserta memasukkan *dummy data* untuk langsung bisa dicoba.
+   ```bash
+   php artisan migrate:fresh --seed
+   ```
+
+7. **Jalankan Development Server**
+   ```bash
+   php artisan serve
+   ```
+   Akses aplikasi di: `http://localhost:8000`
+
+---
+
+## 🔑 Akun Demo (Testing)
+
+*Seeder* sudah menyiapkan beberapa akun yang bisa Anda pakai untuk mencoba *role* yang berbeda:
+
+**1. Administrator**
+- Email: `admin@hospital.com`
+- Password: `password`
+
+**2. Manager**
+- Email: `manager@hospital.com`
+- Password: `password`
+
+**3. Pegawai / Karyawan (Contoh)**
+- Email: `sari@hospital.com`
+- Password: `password`
+
+---
+
+## 🎨 Konsep UI/UX Terkini
+
+Aplikasi ini menggunakan filosofi **"Clean & Minimalist"**:
+- Tidak banyak menggunakan *block-color* yang mencolok (kecuali untuk validasi status krusial).
+- Tampilan difokuskan pada tipografi, *whitespace*, serta penggunaan warna netral (abu-abu/slate) agar terlihat elegan dan mudah dibaca (mata tidak cepat lelah).
+- Penanda (*highlight*) yang kuat hanya digunakan untuk menyorot informasi paling esensial (seperti "Jadwal Hari Ini").
+
+---
+**AbsensiKu** - Dikembangkan dengan ❤️
